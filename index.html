@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevDesk Store | Mini E-Commerce App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">Developer Workspace Essentials</p>
+        <h1>DevDesk Store</h1>
+      </div>
+      <a href="#cart-section" class="cart-badge" aria-label="Jump to shopping cart">
+        Cart (<span id="header-cart-count">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <main class="store-layout">
+    <section class="catalogue-section" aria-labelledby="catalogue-heading">
+      <div class="catalogue-header">
+        <h2 id="catalogue-heading">Product Catalogue</h2>
+        <div class="category-filters" role="group" aria-label="Filter products by category">
+          <button type="button" class="filter-btn active" data-category="All">All</button>
+          <button type="button" class="filter-btn" data-category="Stationery">Stationery</button>
+          <button type="button" class="filter-btn" data-category="Desk Gear">Desk Gear</button>
+          <button type="button" class="filter-btn" data-category="Accessories">Accessories</button>
+        </div>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <aside id="cart-section" class="cart-section" aria-labelledby="cart-heading">
+      <div class="cart-header">
+        <h2 id="cart-heading">Your Cart</h2>
+        <span id="cart-item-count" class="muted-text">0 items</span>
+      </div>
+
+      <div id="empty-cart" class="empty-cart">
+        <p>Your cart is currently empty.</p>
+        <p class="muted-text">Add items from the catalogue to calculate your order total.</p>
+      </div>
+
+      <div id="cart-content" class="hidden">
+        <div class="table-wrap">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th><span class="visually-hidden">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="cart-body"></tbody>
+          </table>
+        </div>
+
+        <div class="totals-box">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="subtotal-amount">₹0.00</span>
+          </div>
+          <div class="total-row">
+            <span>Delivery <small>(Free above ₹500)</small></span>
+            <span id="delivery-amount">₹0.00</span>
+          </div>
+          <div class="total-row grand-total">
+            <span>Grand Total</span>
+            <span id="grand-total-amount">₹0.00</span>
+          </div>
+        </div>
+
+        <div class="cart-actions">
+          <button type="button" id="open-checkout-btn" class="btn btn-primary">
+            Preview Checkout
+          </button>
+          <button type="button" id="clear-cart-btn" class="btn btn-outline">
+            Clear Cart
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="checkout-modal" class="checkout-modal">
+    <div class="modal-card">
+      <header class="modal-header">
+        <div>
+          <span class="demo-pill">Demo Preview &bull; No Payment Taken</span>
+          <h2>Order Summary</h2>
+        </div>
+        <button type="button" id="close-modal-btn" class="icon-close" aria-label="Close modal">&times;</button>
+      </header>
+
+      <p class="demo-notice">
+        This checkout preview is for demonstration purposes only. No payment or card details are collected.
+      </p>
+
+      <ul id="modal-items-list" class="modal-items-list"></ul>
+
+      <div id="modal-totals" class="totals-box"></div>
+
+      <footer class="modal-footer">
+        <button type="button" id="confirm-demo-btn" class="btn btn-primary">Place Demo Order</button>
+        <button type="button" id="cancel-modal-btn" class="btn btn-outline">Continue Shopping</button>
+      </footer>
+    </div>
+  </dialog>
+
+</body>
+</html>
